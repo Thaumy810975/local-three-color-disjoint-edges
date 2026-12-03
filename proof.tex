@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={The Fano-plane asymptotic for locally three-colored complete graphs},pdfauthor={Zhang Weizhi}}
+\title{The Fano-plane asymptotic for locally three-colored complete graphs}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among edge colorings of $K_n$ in which every vertex sees at most three
+colors, the minimum number of disjoint same-color edge pairs is
+$n^4/56+O(n^3)$. A balanced Fano-plane construction attains the
+leading term. The classification of maximal intersecting triple
+systems gives a positive gap for every other palette template. In
+particular, for $n\ge6000$ every minimizing coloring uses seven colors
+and admits a Fano-plane palette representation.
+\end{abstract}
+
+\section{Statement}
+
+Let $n\ge2$. Partition the edges of $K_n$ into $n$ labeled groups,
+allowing empty groups, and treat group labels as colors. Require that
+at most three colors occur among the edges incident to each vertex.
+The \emph{palette} of a vertex is the set of colors it sees.
+Let $F_3(n)$ be the minimum number of unordered disjoint pairs of
+edges of the same color, as in the $m=3$ case of Wiesner's
+question~\cite{wiesner}. The cap of three is vacuous at $n=2$.
+At $n=1$ there are no edges and the minimum is zero.
+A Fano-plane palette representation means
+that the seven colors can be labeled by Fano-plane points, with
+each vertex's palette contained in one line.
+
+\begin{theorem}\label{thm:main}
+Put $N=\binom n2$. For $n\ge2$,
+\[
+ F_3(n)\ge \frac{N^2}{14}-\frac{N}{2}-n\binom{n-1}{2}.
+\]
+For $n\ge7$, $F_3(n)\le N^2/14-N/2+32n^2$. Consequently
+$F_3(n)=n^4/56+O(n^3)$. For $n\ge6000$, every minimizing
+coloring uses exactly seven colors and admits a Fano-plane
+palette representation.
+\end{theorem}
+
+\section{Color fractions and the palette classification}
+
+For a color $i$ let $e_i$ be its edge count and $p_i=e_i/N$.
+Write $s_i$ for the number of vertices whose palettes contain $i$
+and $d_i(v)$ for the degree in color $i$ at $v$. Then
+\begin{equation}\label{eq:support}
+ p_i\le \frac{\binom{s_i}{2}}{\binom n2}\le (s_i/n)^2.
+\end{equation}
+The first bound holds because each colored edge has both endpoints
+in that support. The second follows from $s_i\le n$, including
+the case of empty support. The number $Q$ of disjoint same-color
+pairs satisfies
+\begin{equation}\label{eq:pairs}
+ Q=\sum_i\binom{e_i}{2}-\sum_v\sum_i\binom{d_i(v)}{2}
+ \ge \frac{N^2}{2}\sum_i p_i^2-\frac N2-n\binom{n-1}{2}.
+\end{equation}
+Indeed, distinct adjacent edges share exactly one vertex, and
+the count of same-color pairs at any vertex is bounded by the
+count of all incident pairs there.
+
+For a color set $C$ with total edge fraction $x$ and
+$\sum_{i\in C}s_i/n\le t$, H\"older's inequality and
+\eqref{eq:support} give
+\begin{equation}\label{eq:holder}
+ x=\sum_{i\in C}(\sqrt{p_i})^{2/3}(p_i^2)^{1/3}
+   \le t^{2/3}\left(\sum_{i\in C}p_i^2\right)^{1/3}.
+\end{equation}
+Thus these colors contribute at least $x^3/t^2$ to $\sum_i p_i^2$
+when $t>0$. At $t=0$, both $x$ and this contribution vanish.
+
+Any two palettes intersect because the edge joining their vertices
+has a color in both. Pad smaller palettes to size three with
+auxiliary colors, keeping all original colors in each palette.
+This preserves pairwise intersection. Pad the ambient color set
+to at least seven elements and extend the triple family to a
+maximal intersecting one by adding triples. The actual coloring
+does not change. Support estimates using the padded palettes
+are valid because they only enlarge the sets in \eqref{eq:support}.
+For each of the 15 types in Polcyn and Ruci\'nski's classification
+\cite[Theorem 4]{polcyn}, the following properties follow from
+their definitions.
+\begin{itemize}
+\item A full star has a common color. Each palette has at most
+two other colors.
+\item The templates $H_1,H_2$ have a set of at most four colors
+such that every palette contains at most one color outside it.
+\item In $H_3$, there are five named colors and every palette
+containing an outside color has a pair from a fixed set of three
+of the named colors. For $H_4,H_5,H_6$ there are at most six
+named colors, and every palette containing an outside color has
+the same pair of named colors. Indeed, in the definitions of
+these templates, the only triples using unnamed colors are
+extensions of the listed two-element covers. In $H_3$ the
+two covers share a color. In $H_4,H_5,H_6$ there is one listed cover.
+\item The clique on five points and $H_7,\ldots,H_{11}$ use
+at most six colors. The template $F_{10}$ uses seven colors
+and has three distinguished colors $y_1,y_2,y_3$, with at most
+one of them per palette. In the stated definition of $F_{10}$,
+each triple of the loose triangle contains one $y_i$, and
+each of the seven additional triples contains at most one.
+\item The remaining template $F_7$ is the Fano plane.
+\end{itemize}
+All the named-color counts concern colors appearing in the
+templates, so adding isolated points to the ambient set changes
+none of these counts.
+
+\section{A gap outside the Fano plane}
+
+Write $\theta=431/3000=1/7+17/21000$. We show that all
+non-Fano templates force $\sum_i p_i^2\ge\theta$.
+
+If the template is a full star and $p$ is the common color's
+fraction, the other supports have total size at most $2n$.
+Equation~\eqref{eq:holder} gives
+$\sum_i p_i^2\ge p^2+(1-p)^3/4$. By the tangent bound for
+$y^3/4$ at $y=3/4$ and completion of the square, this is at least
+$27/128-(27/128)^2=2727/16384>\theta$.
+For $H_1,H_2$ the outside supports are disjoint. Let $x$ be
+their total fraction. By \eqref{eq:holder} with $t=1$ and
+Cauchy's inequality on the at most four other colors,
+$\sum_i p_i^2\ge (1-x)^2/4+x^3\ge4/27>\theta$.
+For the second inequality, the tangent to $x^3$ at $x=1/3$
+is $x/3-2/27$, so completing the square gives the stated
+bound. The same argument applies to $F_{10}$ by using the
+three $y_i$ as the disjoint group and the other four as the
+complement. Templates using at most six colors give
+$\sum_i p_i^2\ge1/6$ by Cauchy's inequality.
+
+It remains to handle $H_3,H_4,H_5,H_6$. Write $A$ for the
+fixed set of named colors from which outside palettes take
+their pairs, with $a=|A|$. Write $B$ for the remaining named
+colors and $b=|B|$. In $H_3$ take $(a,b)=(3,2)$.
+For $H_4,H_5,H_6$ take $(a,b)=(2,4)$, padding $B$ with an
+unused color if necessary. Let $t$ be the fraction of vertices
+whose padded palette has an outside color. Let $P,Q_0,x$
+be the edge fractions on $A,B$, and the outside colors,
+respectively. Each outside palette contains exactly one
+outside color. Thus their supports are disjoint with total
+size $tn$, and by \eqref{eq:support} $x\le t^2$. Each vertex
+counted by $t$ has no color of $B$, so
+$Q_0\le(1-t)^2$ by bounding all edges on the other vertices
+as in \eqref{eq:support}. Equations~\eqref{eq:holder} and
+Cauchy's inequality imply
+\[
+ P+Q_0+x=1,\qquad
+ \sum_i p_i^2\ge P^2/a+Q_0^2/b+x^3/t^2,
+\]
+where the last term is interpreted as zero at $t=0$.
+
+For constants $\alpha\ge\beta\ge0$ and $u\ge0$, the square
+inequalities give $P^2/a\ge 2\alpha P-a\alpha^2$ and
+$Q_0^2/b\ge2\beta Q_0-b\beta^2$. The tangent at $u$ to
+$y^3$ yields $x^3/t^2\ge3u^2x-2u^3t$ by setting $y=x/t$
+and multiplying by $t$. At $t=0$ both sides are zero.
+Using $P=1-Q_0-x$, the upper bound on $Q_0$ for its
+nonpositive coefficient, and $0\le x\le t^2$, gives
+\begin{equation}\label{eq:tangent}
+ \sum_i p_i^2\ge
+ 2\alpha-a\alpha^2-b\beta^2-2u^3 t
+ +2(\beta-\alpha)(1-t)^2
+ +\min(0,3u^2-2\alpha)t^2.
+\end{equation}
+This is concave in $t$, since both quadratic coefficients
+are nonpositive. On each of the following intervals it is
+bounded below by the smaller of its two endpoint values.
+Direct rational substitution gives
+\[
+\begin{array}{c|c|ccc|c}
+(a,b)&t&\alpha&\beta&u&\text{lower bound}\\ \hline
+(2,4)&[0,1/3]&3/20&3/20&3/10&431/3000\\
+(2,4)&[1/3,1]&1/5&1/10&2/5&167/1125\\
+(3,2)&[0,3/4]&5/24&1/6&3/8&1351/9216\\
+(3,2)&[3/4,1]&1/6&0&1/3&25/144
+\end{array}
+\]
+Every entry in the last column is at least $\theta$. This
+completes the gap proof. For the Fano-plane template,
+there are at most seven colors, so $\sum_i p_i^2\ge1/7$.
+Inserting this universal bound in \eqref{eq:pairs} proves
+the claimed lower bound.
+
+\section{Balanced construction and the threshold}
+
+Label the Fano-plane lines as
+$123,145,167,246,257,347,356$. Each color appears in three
+lines and each pair of different lines meets in one color,
+as verified by these triples. Partition the vertices into
+seven groups of sizes differing by at most one, with one
+group per line. Color edges between groups by the unique
+shared color. Divide the internal edges of each group as
+evenly as possible among the three colors on its line.
+This gives an admissible coloring when $n\ge7$.
+
+Put $w=n/7\ge1$, so each group size differs from $w$ by
+at most one. Each color occurs on cross edges between three
+pairs of groups. The corresponding edge count differs
+from $3w^2$ by at most $6w+3$, since each product differs from
+$w^2$ by at most $2w+1$. In each of three groups a color
+gets an integer within one of one third of that group's
+internal edges. For group size $s$, use
+$|s^2-s-w^2|\le (2w+1)+(w+1)=3w+2$.
+Its contribution differs from $w^2/6$ by at most
+$(3w+2)/6+1$. Summing, each $e_i$ differs from
+$7w^2/2$ by at most $15w/2+7$. Since $N/7=7w^2/2-w/2$,
+$|e_i-N/7|\le8w+7\le15w\le3n$. Hence
+\[
+ \sum_i \binom{e_i}{2}
+ =\frac{N^2}{14}-\frac N2+\frac12\sum_i(e_i-N/7)^2
+ \le \frac{N^2}{14}-\frac N2+32n^2.
+\]
+The disjoint pair count is no larger. This proves the upper
+bound and the asymptotic formula in Theorem~\ref{thm:main}.
+
+Let $\delta=\theta-1/7=17/21000$. A non-Fano template's
+lower score bound in \eqref{eq:pairs} exceeds the balanced
+construction's upper bound whenever
+$\delta N^2/2>n\binom{n-1}{2}+32n^2$. For $n\ge6000$,
+$n-1\ge(99/100)n$ and
+\[
+ \frac{\delta}{8}(99/100)^2n>
+       \frac12+\frac{32}{n}.
+\]
+This last inequality holds by rational substitution at
+$6000$ and thereafter by monotonicity of both sides in
+opposite directions. Multiplication by $n^3$ verifies the
+required score comparison. Hence a minimizing coloring
+admits a Fano-plane palette representation. If it used at
+most six actual colors, Cauchy's inequality would give
+$\sum_i p_i^2\ge1/6>\theta$, again excluding it. Thus all
+seven colors occur.
+
+\section{Verification and acknowledgments}
+
+The supplied Python script verifies the four rational
+bounds and the comparison at $6000$ with exact fractions.
+It checks the explicit Fano construction for
+$7\le n\le84$ and compares two ways of counting disjoint
+pairs through $n=18$. The proof uses the published palette
+classification and gives the bounds for all $n$.
+
+Zhang Weizhi directed the investigation. OpenAI Codex
+developed the argument, wrote and ran the verification code,
+and drafted the materials. The proof and code are supplied
+for independent review. No independent human review has
+been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F.~Wiesner, \emph{Simpler lower bound for couples of
+disjoint sets}, MathOverflow question 455668, 2023.
+\href{https://mathoverflow.net/questions/455668/simpler-lower-bound-for-couples-of-disjoint-sets}{Original question}.
+\bibitem{polcyn} J.~Polcyn and A.~Ruci\'nski,
+\emph{A hierarchy of maximal intersecting triple systems},
+Opuscula Mathematica 37 (2017), 597--608.
+\href{https://doi.org/10.7494/OpMath.2017.37.4.597}{DOI}.
+\end{thebibliography}
+\end{document}
